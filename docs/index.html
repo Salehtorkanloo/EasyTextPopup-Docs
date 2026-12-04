@@ -620,7 +620,74 @@ if (handle.IsPlayingAnimation(out TextAnimationData playing))
 <div class="adm info"><div class="at">No preview?</div><div class="ab">
 <p>The preview needs at least one style of the matching mode. If there is none, the editor tells you to create one (for example "a style with Has Physics 2D on" for Physics animations).</p></div></div>
 </template>
+<!-- ============================ LIVE PREVIEW ============================ -->
+<template data-id="live-preview" data-title="Live Preview">
 
+<h1>Live Preview (Style &amp; Animation Preview)</h1>
+
+<p class="lead">Configure and customize the live preview in the Text Style Editor and Text Animation Editor.</p>
+
+<div class="adm note">
+  <div class="at">Having trouble with the preview popup position in UI styles or animations?</div>
+  <div class="ab">
+    <p>Changing the <strong>Anchors</strong> in UI mode can shift the preview popup and may even move it outside the preview frame. To adjust its displayed position, use <strong>Preview Anchored Position</strong> at the bottom of the Text Style Editor or Text Animation Editor.</p>
+
+    <p><strong>Note:</strong> This position affects the preview only. It is saved in Easy Text Popup's editor settings and does not modify the style or animation asset.</p>
+  </div>
+</div>
+
+<h2>Preview Controls</h2>
+
+<p>The following fields are available for customizing the live preview:</p>
+
+<div class="tblwrap">
+<table>
+<tr>
+  <th>Field</th>
+  <th>Text Style Editor</th>
+  <th>Text Animation Editor</th>
+  <th>Description</th>
+</tr>
+
+<tr>
+  <td>Preview Height</td>
+  <td>✓</td>
+  <td>✓</td>
+  <td>Changes the height of the live preview area.</td>
+</tr>
+
+<tr>
+  <td>Preview Text</td>
+  <td>✓</td>
+  <td>✓</td>
+  <td>Changes the text displayed by the preview popup.</td>
+</tr>
+
+<tr>
+  <td>Preview Style</td>
+  <td>—</td>
+  <td>✓</td>
+  <td>Selects the Text Style used to play the animation in the preview.</td>
+</tr>
+
+<tr>
+  <td>Rate</td>
+  <td>—</td>
+  <td>✓</td>
+  <td>Controls how frequently preview popups are spawned.</td>
+</tr>
+
+<tr>
+  <td>Preview Position</td>
+  <td>✓</td>
+  <td>✓</td>
+  <td>Changes where preview popups appear. In UI mode, this field is displayed as <strong>Preview Anchored Position</strong>.</td>
+</tr>
+
+</table>
+</div>
+
+</template>
 <!-- ============================ CREATING A POPUP ============================ -->
 <template data-id="create" data-title="Creating a Popup">
 <h1>Creating a Popup</h1>
@@ -1008,7 +1075,7 @@ var NAV=[
   {tab:'Home',            pages:['home']},
   {tab:'Getting Started', pages:['quickstart']},
   {tab:'Concepts',        pages:['modes','style','animation']},
-  {tab:'Editor',          pages:['window','style-editor','animation-editor']},
+{tab:'Editor', pages:['window','style-editor','animation-editor','live-preview']},
   {tab:'Scripting',       pages:['create','handle','examples','troubleshooting']}
 ];
 var tpl={};

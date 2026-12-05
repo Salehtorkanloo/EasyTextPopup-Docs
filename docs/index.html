@@ -133,6 +133,18 @@ kbd{background:var(--panel);border:1px solid var(--line);border-bottom-width:2px
 .adm.danger{border-left-color:var(--danger)} .adm.danger>.at{background:color-mix(in srgb,var(--danger) 13%,transparent)} .adm.danger>.at:before{background:var(--danger);content:"✕";font-style:normal;font-family:inherit}
 .adm.info{border-left-color:var(--info)} .adm.info>.at{background:color-mix(in srgb,var(--info) 12%,transparent)} .adm.info>.at:before{background:var(--info)}
 
+/* ---------- release notes ---------- */
+.release-markdown{min-width:0;overflow-wrap:anywhere}
+.release-markdown h2{scroll-margin-top:118px}
+.release-markdown pre{margin:1em 0;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:.86rem;line-height:1.55}
+.release-markdown pre code{display:block;background:none;color:inherit;padding:0;border-radius:0;font-size:inherit;white-space:pre;overflow-wrap:normal}
+.release-markdown blockquote{margin:1em 0;padding:2px 16px;border-left:3px solid var(--primary);color:var(--muted);background:var(--panel)}
+.release-markdown img{max-width:100%;height:auto;border-radius:8px}
+.release-markdown table{display:block;max-width:100%;overflow-x:auto;white-space:normal}
+.release-source{margin-top:2em;padding-top:1em;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.release-retry{border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--fg);padding:6px 11px;font:inherit;font-size:.88rem;cursor:pointer}
+.release-retry:hover{border-color:var(--primary)}
+
 .hero{display:flex;align-items:center;gap:22px;margin:0 0 .4em}
 .hero svg{width:84px;height:84px;flex:none;filter:drop-shadow(0 8px 18px rgba(109,74,255,.35))}
 .hero h1{margin:0}
@@ -1066,6 +1078,18 @@ handle.PlayAnimation("Rise", onEndAnimation: handle.Close);</code></pre></div>
 <p>Create at least one style whose mode matches the animation's type. See <a href="#/animation-editor">Text Animation Editor</a>.</p></div></div>
 </template>
 
+<!-- ============================ RELEASE NOTES ============================ -->
+<template data-id="release-notes" data-title="Release Notes">
+<h1>Release Notes</h1>
+<p class="lead">See what has changed across Easy Text Popup releases. This page always loads the latest version of the package changelog.</p>
+<div id="release-notes-status" class="adm note" role="status" aria-live="polite">
+  <div class="at">Loading release notes</div>
+  <div class="ab"><p>Fetching the latest changelog from the Easy Text Popup repository…</p></div>
+</div>
+<div id="release-notes-content" class="release-markdown"></div>
+<p class="release-source">Source: <a href="https://github.com/Salehtorkanloo/Easy-Text-Popup/blob/main/Assets/Easy%20Text%20Popup/CHANGELOG.md" target="_blank" rel="noopener noreferrer">View CHANGELOG.md on GitHub</a>.</p>
+</template>
+
 <script>
 (function(){
 'use strict';
@@ -1076,7 +1100,8 @@ var NAV=[
   {tab:'Getting Started', pages:['quickstart']},
   {tab:'Concepts',        pages:['modes','style','animation']},
 {tab:'Editor', pages:['window','style-editor','animation-editor','live-preview']},
-  {tab:'Scripting',       pages:['create','handle','examples','troubleshooting']}
+  {tab:'Scripting',       pages:['create','handle','examples','troubleshooting']},
+  {tab:'Release Notes',   pages:['release-notes']}
 ];
 var tpl={};
 Array.prototype.forEach.call(document.querySelectorAll('template[data-id]'),function(t){
@@ -1149,8 +1174,12 @@ function buildSidebar(){
   sidebar.innerHTML='';
   var chev='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6z"/></svg>';
   NAV.forEach(function(n){
-    if(n.tab==='Home'){
-      var a=document.createElement('a');a.className='home-link';a.href='#/home';a.textContent='Home';a.dataset.page='home';
+    if(n.tab==='Home' || n.tab==='Release Notes'){
+      var a=document.createElement('a');
+      a.className='home-link';
+      a.href='#/'+n.pages[0];
+      a.textContent=n.tab;
+      a.dataset.page=n.pages[0];
       sidebar.appendChild(a);return;
     }
     var g=document.createElement('div');g.className='grp';g.dataset.tab=n.tab;
@@ -1199,23 +1228,127 @@ function buildPn(id){
 }
 
 /* ---------------- render + router ---------------- */
-function render(id){
-  var page=tpl[id];
-  content.innerHTML='';
-  content.appendChild(page.node.content.cloneNode(true));
+var RELEASE_NOTES_RAW_URL='https://raw.githubusercontent.com/Salehtorkanloo/Easy-Text-Popup/main/Assets/Easy%20Text%20Popup/CHANGELOG.md';
+var releaseNotesHtml=null;
+var releaseNotesLoading=false;
+var releaseNotesScriptPromises={};
+
+function refreshRenderedContent(id){
   var h1=content.querySelector('h1');
   if(h1){h1.id='top-'+id;}
   var heads=assignIds(content);
   heads.concat(h1?[h1]:[]).forEach(function(h){
+    if(h.querySelector('a.perma'))return;
     var a=document.createElement('a');a.className='perma';a.textContent='¶';a.title='Permanent link';
     a.href='#/'+id+(h===h1?'':'/'+h.id);h.appendChild(a);
   });
   decorateCode(content);
-  buildToc(heads,id);buildPn(id);markNav(id);
+  buildToc(heads,id);
+}
+
+function loadExternalScript(src,globalName){
+  if(window[globalName])return Promise.resolve();
+  if(releaseNotesScriptPromises[src])return releaseNotesScriptPromises[src];
+  releaseNotesScriptPromises[src]=new Promise(function(resolve,reject){
+    var script=document.createElement('script');
+    script.src=src;
+    script.async=true;
+    script.onload=function(){
+      if(window[globalName])resolve();
+      else reject(new Error('The script loaded but its library was not found.'));
+    };
+    script.onerror=function(){reject(new Error('Could not load a required Markdown library.'));};
+    document.head.appendChild(script);
+  }).catch(function(error){
+    delete releaseNotesScriptPromises[src];
+    throw error;
+  });
+  return releaseNotesScriptPromises[src];
+}
+
+function ensureMarkdownLibraries(){
+  return loadExternalScript('https://cdn.jsdelivr.net/npm/marked/marked.min.js','marked')
+    .then(function(){return loadExternalScript('https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js','DOMPurify');})
+    .then(function(){
+      if(!window.marked || typeof window.marked.parse!=='function')
+        throw new Error('The Markdown parser is unavailable.');
+      if(!window.DOMPurify || typeof window.DOMPurify.sanitize!=='function')
+        throw new Error('The HTML sanitizer is unavailable.');
+    });
+}
+
+function showReleaseNotesError(status){
+  if(!status)return;
+  status.className='adm danger';
+  status.setAttribute('role','alert');
+  status.innerHTML='<div class="at">Could not load release notes</div>'+
+    '<div class="ab"><p>The changelog could not be retrieved. Check your connection or open the source file directly.</p>'+
+    '<p><a href="https://github.com/Salehtorkanloo/Easy-Text-Popup/blob/main/Assets/Easy%20Text%20Popup/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Open CHANGELOG.md on GitHub</a></p>'+
+    '<button type="button" class="release-retry" data-release-retry>Try again</button></div>';
+  var retry=status.querySelector('[data-release-retry]');
+  if(retry)retry.addEventListener('click',function(){
+    status.className='adm note';
+    status.setAttribute('role','status');
+    status.innerHTML='<div class="at">Loading release notes</div><div class="ab"><p>Fetching the latest changelog…</p></div>';
+    loadReleaseNotes(true);
+  });
+}
+
+function loadReleaseNotes(forceReload){
+  var host=content.querySelector('#release-notes-content');
+  var status=content.querySelector('#release-notes-status');
+  if(!host)return;
+
+  if(releaseNotesHtml!==null && !forceReload){
+    host.innerHTML=releaseNotesHtml;
+    if(status)status.remove();
+    rebuildIndexPage('release-notes',host);
+    if(current==='release-notes')refreshRenderedContent('release-notes');
+    return;
+  }
+  if(releaseNotesLoading)return;
+  releaseNotesLoading=true;
+  ensureMarkdownLibraries()
+    .then(function(){
+      return fetch(RELEASE_NOTES_RAW_URL,{cache:'no-cache'});
+    })
+    .then(function(response){
+      if(!response.ok)throw new Error('The changelog request failed (HTTP '+response.status+').');
+      return response.text();
+    })
+    .then(function(markdown){
+      // A Markdown H1 is a subsection within this documentation page, so shift it to H2.
+      var rendered=window.marked.parse(markdown,{gfm:true,breaks:false});
+      rendered=rendered.replace(/<h1(\s[^>]*)?>/gi,'<h2$1>').replace(/<\/h1>/gi,'</h2>');
+      releaseNotesHtml=window.DOMPurify.sanitize(rendered);
+      if(current==='release-notes'){
+        var liveHost=content.querySelector('#release-notes-content');
+        var liveStatus=content.querySelector('#release-notes-status');
+        if(liveHost){
+          liveHost.innerHTML=releaseNotesHtml;
+          if(liveStatus)liveStatus.remove();
+          rebuildIndexPage('release-notes',liveHost);
+          refreshRenderedContent('release-notes');
+        }
+      }
+    })
+    .catch(function(error){
+      if(current==='release-notes')showReleaseNotesError(content.querySelector('#release-notes-status'));
+    })
+    .then(function(){releaseNotesLoading=false;},function(){releaseNotesLoading=false;});
+}
+
+function render(id){
+  var page=tpl[id];
+  content.innerHTML='';
+  content.appendChild(page.node.content.cloneNode(true));
+  refreshRenderedContent(id);
+  buildPn(id);markNav(id);
   var t=tabOf(id);
   crumb.innerHTML=t.tab===page.title?'<b>'+page.title+'</b>':t.tab+' &nbsp;/&nbsp; <b>'+page.title+'</b>';
   document.title=(id==='home'?'Easy Text Popup':page.title+' – Easy Text Popup')+' – Documentation';
   current=id;
+  if(id==='release-notes')loadReleaseNotes(false);
 }
 function route(){
   var parts=(location.hash||'#/home').replace(/^#\/?/,'').split('/');
@@ -1246,20 +1379,36 @@ window.addEventListener('scroll',function(){
 
 /* ---------------- search ---------------- */
 var index=[];
-function buildIndex(){
-  order.forEach(function(id){
-    var frag=tpl[id].node.content.cloneNode(true);
-    var holder=document.createElement('div');holder.appendChild(frag);
-    var h1=holder.querySelector('h1');
-    var heads=assignIds(holder);
-    var cur={page:id,heading:'',slug:'',text:''};
-    var secs=[cur];
-    Array.prototype.forEach.call(holder.children,function(el){
-      if(el.tagName==='H2'||el.tagName==='H3'){cur={page:id,heading:el.textContent,slug:el.id,text:''};secs.push(cur);}
-      else cur.text+=' '+el.textContent;
-    });
-    secs.forEach(function(s){s.text=s.text.replace(/\s+/g,' ').trim();s.pageTitle=tpl[id].title;s.tab=tabOf(id).tab;index.push(s);});
+function addPageToIndex(id,sourceNode){
+  var holder=document.createElement('div');
+  var cloned=sourceNode.cloneNode(true);
+  var indexRoot=cloned.nodeType===1?cloned:holder;
+  holder.appendChild(cloned);
+  assignIds(holder);
+  var cur={page:id,heading:'',slug:'',text:''};
+  var secs=[cur];
+  Array.prototype.forEach.call(indexRoot.children,function(el){
+    if(el.tagName==='H2'||el.tagName==='H3'){
+      cur={page:id,heading:el.textContent,slug:el.id,text:''};
+      secs.push(cur);
+    }else{
+      cur.text+=' '+el.textContent;
+    }
   });
+  secs.forEach(function(s){
+    s.text=s.text.replace(/\s+/g,' ').trim();
+    s.pageTitle=tpl[id].title;
+    s.tab=tabOf(id).tab;
+    index.push(s);
+  });
+}
+function rebuildIndexPage(id,sourceNode){
+  index=index.filter(function(item){return item.page!==id;});
+  addPageToIndex(id,sourceNode);
+}
+function buildIndex(){
+  index=[];
+  order.forEach(function(id){addPageToIndex(id,tpl[id].node.content);});
 }
 function markTerm(text,terms){
   var out=esc(text);

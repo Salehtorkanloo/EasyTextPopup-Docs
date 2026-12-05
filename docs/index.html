@@ -1228,7 +1228,7 @@ function buildPn(id){
 }
 
 /* ---------------- render + router ---------------- */
-var RELEASE_NOTES_RAW_URL='https://raw.githubusercontent.com/Salehtorkanloo/Easy-Text-Popup/main/Assets/Easy%20Text%20Popup/CHANGELOG.md';
+var RELEASE_NOTES_RAW_URL='https://raw.githubusercontent.com/Salehtorkanloo/EasyTextPopup-Docs/main/docs/changelog.md';
 var releaseNotesHtml=null;
 var releaseNotesLoading=false;
 var releaseNotesScriptPromises={};
@@ -1283,7 +1283,7 @@ function showReleaseNotesError(status){
   status.setAttribute('role','alert');
   status.innerHTML='<div class="at">Could not load release notes</div>'+
     '<div class="ab"><p>The changelog could not be retrieved. Check your connection or open the source file directly.</p>'+
-    '<p><a href="https://github.com/Salehtorkanloo/Easy-Text-Popup/blob/main/Assets/Easy%20Text%20Popup/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Open CHANGELOG.md on GitHub</a></p>'+
+    '<p><a href="https://raw.githubusercontent.com/Salehtorkanloo/EasyTextPopup-Docs/main/docs/changelog.md" target="_blank" rel="noopener noreferrer">Open CHANGELOG.md on GitHub</a></p>'+
     '<button type="button" class="release-retry" data-release-retry>Try again</button></div>';
   var retry=status.querySelector('[data-release-retry]');
   if(retry)retry.addEventListener('click',function(){

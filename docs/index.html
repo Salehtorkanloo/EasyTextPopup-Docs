@@ -352,7 +352,7 @@ public class QuickStart : MonoBehaviour
 <!-- ============================ TEXT STYLE ============================ -->
 <template data-id="style" data-title="Text Style">
 <h1>Text Style</h1>
-<p class="lead">A <code>TextStyleData</code> asset stores everything about <em>how a popup looks and behaves</em>, independent of what it says.</p>
+<p class="lead">A <code>TextStyleData</code> asset stores everything about <em>how a popup looks and behaves</em>, independently of its text content.</p>
 
 <h2>What a style stores</h2>
 <ul>
@@ -375,12 +375,10 @@ public class QuickStart : MonoBehaviour
 <p>There are two ways to tell <code>EasyTextPopup.CreateText</code> which style to use.</p>
 <div class="tblwrap"><table>
 <tr><th>By name</th><th>By reference</th></tr>
-<tr><td><div class="codewrap" style="margin:0"><pre><code>EasyTextPopup.CreateText(
-    pos, "+10", "Damage");</code></pre></div></td>
+<tr><td><div class="codewrap" style="margin:0"><pre><code>EasyTextPopup.CreateText(pos, "+10", "Heal");</code></pre></div></td>
 <td><div class="codewrap" style="margin:0"><pre><code>[SerializeField] TextStyleData style;
 // ...
-EasyTextPopup.CreateText(
-    pos, "+10", style);</code></pre></div></td></tr>
+EasyTextPopup.CreateText(pos, "+10", style);</code></pre></div></td></tr>
 <tr><td>Quick and easy. The name must match exactly. Styles are looked up in the library at runtime.</td><td>Safe against typos and renames. Assign the asset in the Inspector.</td></tr>
 </table></div>
 

@@ -289,12 +289,12 @@ kbd{background:var(--panel);border:1px solid var(--line);border-bottom-width:2px
 <h2>3. Create a Text Animation</h2>
 <ol>
   <li>Open the <strong>Animations</strong> tab and press <strong>Create Animation</strong>.</li>
-  <li>Type a name, for example <code>Rise</code>, and choose the animation type that matches your style: <span class="pill">Transform</span><span class="pill p2">Physics</span><span class="pill ui">UI</span>.</li>
-  <li>Press <strong>Confirm</strong>, then click the name to open the <a href="#/animation-editor">Text Animation Editor</a>. The preview plays automatically using any style of the matching type.</li>
+  <li>Type a name, for example <code>Rise</code>, and choose the animation type that matches your style: <span class="pill">Transform</span><span class="pill p2">Physics</span><span class="pill ui">UI</span>. Since our style uses <strong>Transform</strong> as its <strong>Popup Mode</strong>, we must create an animation of the <strong>Transform</strong> type to match it.</li>
+  <li>Press <strong>Confirm</strong>, then click the name to open the <a href="#/animation-editor">Text Animation Editor</a>. Locate the <strong>Preview Style</strong> field at the bottom of the animation editor window and set it to <code>Damage</code>. The animation will now be previewed using the <code>Damage</code> Text Style.</li>
 </ol>
 
 <div class="adm warning"><div class="at">Styles and animations must match</div><div class="ab">
-<p>A <em>Transform</em> style plays <em>Transform</em> animations, a <em>Physics2D</em> style plays <em>Physics</em> animations and a <em>UI</em> style plays <em>UI</em> animations. Playing a mismatched animation logs an error and does nothing.</p></div></div>
+<p>A <em>Transform</em> style plays <em>Transform</em> animations, a <em>Physics2D</em> style plays <em>Physics</em> animations and a <em>UI</em> style plays <em>UI</em> animations. Playing a mismatched animation logs an error and does nothing. For a full overview of each mode and its features, visit <a href="#/modes">Popup Modes</a>.</p></div></div>
 
 <h2>4. Spawn the popup from code</h2>
 <div class="codewrap"><pre><code>using Sali.EasyTextPopup;
@@ -305,7 +305,7 @@ public class QuickStart : MonoBehaviour
     private void Start()
     {
         // "Damage" and "Rise" are the names you typed in the window.
-        PopupHandle handle = EasyTextPopup.CreateText(transform.position, "Hello!", "Damage");
+        PopupHandle handle = EasyTextPopup.CreateText(transform.position, "-25", "Damage");
 
         if (handle != null)
             handle.PlayAnimation("Rise", onEndAnimation: handle.Close);

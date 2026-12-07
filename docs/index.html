@@ -558,7 +558,15 @@ if (handle.IsPlayingAnimation(out TextAnimationData playing))
 <p class="lead">Shape an animation and watch it play on a real popup.</p>
 <p>Open it by clicking an animation's name in the <a href="#/window">Easy Text Popup Window</a>. The animation's name and type are displayed read-only at the top. Which fields appear depends on the animation type.</p>
 
-<h2>Field reference</h2>
+<div class="adm note">
+  <div class="at">Feature Availability</div>
+  <div class="ab">
+    <p>Some animation features are exclusive to specific popup modes and are therefore not available in every mode. This is either a deliberate design choice to keep the authoring workflow straightforward for artists, or a limitation imposed by Unity when the engine does not support the required functionality in a particular mode.</p>
+    <p>The table below shows which features are supported by each animation type.</p>
+  </div>
+</div>
+
+<h2>Animation field avaiability table</h2>
 <div class="tblwrap"><table>
 <tr><th>Field</th><th><span class="pill">Transform</span></th><th><span class="pill p2">Physics</span></th><th><span class="pill ui">UI</span></th></tr>
 <tr><td>Life Time (min 0.05)</td><td>✓</td><td>✓</td><td>✓</td></tr>

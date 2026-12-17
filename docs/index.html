@@ -276,6 +276,56 @@
   </ul>
   </template>
 
+<!-- ============================ SAMPLES ============================ -->
+<template data-id="samples" data-title="Samples">
+
+<h1>Samples</h1>
+<p>
+After importing the Samples through the Package Manager window, you can find the sample scenes at the following path:
+</p>
+
+<p>
+<code>Samples &gt; Easy Text Popup &gt; [Package Version] &gt; Transform, Physics and UI Popups &gt; Scenes</code>
+</p>
+
+<h2>Configure the Render Pipeline</h2>
+
+<p>
+After importing the Samples through the Unity Package Manager, you need to configure the project's Render Pipeline before using the sample scenes.
+</p>
+
+<ol class="steps">
+  <li>
+    Open <kbd>Edit</kbd> → <kbd>Project Settings</kbd> → <kbd>Graphics</kbd> and set <strong>Default Render Pipeline</strong> to <code>ETP_Samples_URP</code>.
+  </li>
+  <li>
+    Open <kbd>Project Settings</kbd> → <kbd>Quality</kbd> and assign <code>ETP_Samples_URP</code> to the <strong>Render Pipeline Asset</strong> field for each quality level you intend to use.
+  </li>
+</ol>
+
+<div class="adm warning">
+  <div class="at">Auto imported Styles & Animation</div>
+  <div class="ab">
+    <p>
+      When you import the Samples, their required Text Styles and Text Animations are automatically added to your project.
+    </p>
+    <p>They are stored in the following folders:</p>
+    <ul>
+      <li><code>.../Easy Text Popup/Data/Editor Generated Data/Animations</code></li>
+      <li><code>.../Easy Text Popup/Data/Editor Generated Data/Styles</code></li>
+    </ul>
+    <p>
+      You can edit these Styles and Animations through
+      <kbd>Tools</kbd> → <kbd>Easy Text Popup</kbd> → <kbd>Easy Text Popup Window</kbd>.
+    </p>
+    <p>
+      <strong>Important:</strong> Do not delete these Styles or Animations while the Samples are still in your project. The sample scenes depend on these assets, and removing them may cause errors when using the Samples.
+    </p>
+  </div>
+</div>
+
+</template>
+
   <!-- ============================ QUICK START ============================ -->
   <template data-id="quickstart" data-title="Quick Start">
   <h1>Quick Start</h1>
@@ -1123,6 +1173,7 @@
   /* ---------------- navigation model ---------------- */
   var NAV=[
     {tab:'Home',            pages:['home']},
+    {tab:'Samples',         pages:['samples']},
     {tab:'Getting Started', pages:['quickstart']},
     {tab:'Concepts',        pages:['modes','style','animation']},
   {tab:'Editor', pages:['window','style-editor','animation-editor','live-preview']},
@@ -1200,7 +1251,7 @@
     sidebar.innerHTML='';
     var chev='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6z"/></svg>';
     NAV.forEach(function(n){
-      if(n.tab==='Home' || n.tab==='Release Notes'){
+      if(n.tab==='Home' || n.tab==='Release Notes' || n.tab==='Samples'){
         var a=document.createElement('a');
         a.className='home-link';
         a.href='#/'+n.pages[0];

@@ -155,6 +155,81 @@
   .steps{counter-reset:s;list-style:none;padding:0}
   .steps>li{counter-increment:s;position:relative;padding:2px 0 2px 44px;margin:1em 0}
   .steps>li:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+  /* ---------- quick start GIFs ---------- */
+  .quickstart-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    align-items: center;
+    gap: 24px;
+    margin: 1.2em 0;
+  }
+
+  .quickstart-row ol {
+    margin: .2em 0;
+    padding-left: 1.4em;
+  }
+
+  .quickstart-row li {
+    margin: .3em 0;
+  }
+
+  .quickstart-gif {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+
+  .doc-screenshot {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 1.5em 0 2em;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+
+  .doc-image-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 24px;
+    margin: 1.5em 0 2em;
+  }
+
+  .doc-image-row .doc-screenshot {
+    margin: 0;
+  }
+
+  @media (max-width: 640px) {
+    .doc-image-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Stack text and GIF on smaller screens */
+  @media (max-width: 860px) {
+    .quickstart-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Expand GIFs into the available right-side space */
+  @media (min-width: 1388px) {
+    .quickstart-row {
+      width: calc(100% + clamp(0px, calc(100vw - 1388px), 112px));
+      grid-template-columns: minmax(0, 416px) minmax(0, 1fr);
+    }
+  }
+
+  /* Also use available space when the table of contents is hidden */
+  @media (min-width: 1129px) and (max-width: 1180px) {
+    .quickstart-row {
+      width: calc(100% + clamp(0px, calc(100vw - 1128px), 52px));
+      grid-template-columns: minmax(0, 416px) minmax(0, 1fr);
+    }
+  }
 
   .pn{display:flex;justify-content:space-between;gap:14px;margin:48px 0 8px;max-width:780px}
   .pn a{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 16px;color:var(--fg)}
@@ -335,18 +410,92 @@ After importing the Samples through the Unity Package Manager, you need to confi
   <p>From the Unity menu bar choose <kbd>Tools</kbd> ▸ <kbd>Easy Text Popup</kbd> ▸  <kbd>Easy Text Popup Window</kbd>. The window has three tabs: <strong>Styles</strong>, <strong>Animations</strong> and <strong>UI Settings</strong>. See <a href="#/window">Easy Text Popup Window</a> for a full tour.</p>
 
   <h2>2. Create a Text Style</h2>
-  <ol>
-    <li>Open the <strong>Styles</strong> tab and press <strong>Create Style</strong>.</li>
-    <li>Type a name, for example <code>Damage</code>, and press <strong>Confirm</strong>.</li>
-    <li>Click the new style's name to open the <a href="#/style-editor">Text Style Editor</a>. Choose a font and color in the <strong>Text Mesh Pro</strong> section, then leave <strong>Popup Mode</strong> set to <strong>Transform</strong> in the <strong>Transform Settings</strong> section. Optionally, preview your popup using the <a href="#/live-preview">Live Preview</a> at the bottom of the editor window, without entering Play Mode.</li>
-  </ol>
+
+  <div class="quickstart-row">
+    <ol>
+      <li>Open the <strong>Styles</strong> tab and press <strong>Create Style</strong>.</li>
+      <li>Type a name, for example <code>Damage</code>, and press <strong>Confirm</strong>.</li>
+    </ol>
+
+    <!-- <img
+      class="quickstart-gif"
+      src="assets/creating-style.gif"
+      alt="Creating a new Text Style"
+      loading="lazy"
+    > -->
+    <video
+      class="quickstart-gif"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="metadata"
+      >
+      <source src="assets/quick-start/creating-style.mp4" type="video/mp4">
+    </video>
+
+  </div>
+
+  <div class="quickstart-row">
+    <ol start="3">
+      <li>Click the new style's name to open the <a href="#/style-editor">Text Style Editor</a>. Choose a font and color in the <strong>Text Mesh Pro</strong> section, then leave <strong>Popup Mode</strong> set to <strong>Transform</strong> in the <strong>Transform Settings</strong> section. Optionally, preview your popup using the <a href="#/live-preview">Live Preview</a> at the bottom of the editor window, without entering Play Mode.</li>
+    </ol>
+
+    <!-- <img
+      class="quickstart-gif"
+      src="assets/creating-style-2.gif"
+      alt="Editing a Text Style in the Text Style Editor"
+      loading="lazy"
+    > -->
+    <video
+      class="quickstart-gif"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="metadata"
+      >
+      <source src="assets/quick-start/open-style.mp4" type="video/mp4">
+    </video>
+  </div>
 
   <h2>3. Create a Text Animation</h2>
-  <ol>
-    <li>Open the <strong>Animations</strong> tab and press <strong>Create Animation</strong>.</li>
-    <li>Type a name, for example <code>Rise</code>, and choose the animation type that matches your style: <span class="pill">Transform</span><span class="pill p2">Physics</span><span class="pill ui">UI</span>. Since our style uses <strong>Transform</strong> as its <strong>Popup Mode</strong>, we must create an animation of the <strong>Transform</strong> type to match it.</li>
-    <li>Press <strong>Confirm</strong>, then click the name to open the <a href="#/animation-editor">Text Animation Editor</a>. Locate the <strong>Preview Style</strong> field at the bottom of the animation editor window and set it to <code>Damage</code>. The animation will now be previewed using the <code>Damage</code> Text Style.</li>
-  </ol>
+
+  <div class="quickstart-row">
+    <ol>
+      <li>Open the <strong>Animations</strong> tab and press <strong>Create Animation</strong>.</li>
+      <li>Type a name, for example <code>Rise</code>, and choose the animation type that matches your style: <span class="pill">Transform</span><span class="pill p2">Physics</span><span class="pill ui">UI</span>. Since our style uses <strong>Transform</strong> as its <strong>Popup Mode</strong>, we must create an animation of the <strong>Transform</strong> type to match it, press <strong>Confirm</strong>.</li>
+    </ol>
+
+    <video
+      class="quickstart-gif"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="metadata"
+      >
+      <source src="assets/quick-start/creating-animation.mp4" type="video/mp4">
+    </video>
+
+  </div>
+
+  <div class="quickstart-row">
+    <ol start="3">
+      <li>Click the name to open the <a href="#/animation-editor">Text Animation Editor</a>. Locate the <strong>Preview Style</strong> field at the bottom of the animation editor window and set it to <code>Damage</code>. The animation will now be previewed using the <code>Damage</code> Text Style.</li>
+    </ol>
+
+    <video
+      class="quickstart-gif"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="metadata"
+    >
+      <source src="assets/quick-start/open-animation.mp4" type="video/mp4">
+    </video>
+  </div>
 
   <div class="adm warning"><div class="at">Styles and animations must match</div><div class="ab">
   <p>A <em>Transform</em> style plays <em>Transform</em> animations, a <em>Physics2D</em> style plays <em>Physics</em> animations and a <em>UI</em> style plays <em>UI</em> animations. Playing a mismatched animation logs an error and does nothing. For a full overview of each mode and its features, visit <a href="#/modes">Popup Modes</a>.</p></div></div>
@@ -498,6 +647,13 @@ After importing the Samples through the Unity Package Manager, you need to confi
   <p class="lead">The central place to create and organize Text Styles and Text Animations.</p>
   <p>Open it from <kbd>Tools</kbd> ▸ <kbd>Easy Text Popup</kbd> ▸ <kbd>Easy Text Popup Window</kbd>. The window title is <em>Easy Text Popup</em> and it contains three tabs.</p>
 
+  <img
+    class="doc-screenshot"
+    src="assets/etp/etp.png"
+    alt="Easy Text Popup Window"
+    loading="lazy"
+  >
+
   <h2>Styles tab</h2>
   <p>Lists every Text Style. Each row has these controls:</p>
   <div class="tblwrap"><table>
@@ -512,10 +668,28 @@ After importing the Samples through the Unity Package Manager, you need to confi
   <p>Press <strong>Create Style</strong> at the bottom, type a name and press <strong>Confirm</strong> to add a new style. An error message appears if the name is rejected.</p>
 
   <h2>Animations tab</h2>
-  <p>Works exactly like the Styles tab. Each row shows an icon for the animation's type (particle icon for <em>Transform</em>, collider icon for <em>Physics</em>, canvas icon for <em>UI</em>). When creating an animation you also choose its type with the <strong>Type</strong> toggle. Clicking a name opens the <a href="#/animation-editor">Text Animation Editor</a>.</p>
 
+  <img
+    class="doc-screenshot"
+    src="assets/etp/etp-animations.png"
+    alt="Easy Text Popup Animations tab"
+    loading="lazy"
+  >
+
+  <p>Works exactly like the Styles tab. Each row shows an icon for the animation's type (particle icon for <em>Transform</em>, collider icon for <em>Physics</em>, canvas icon for <em>UI</em>). When creating an animation you also choose its type with the <strong>Type</strong> toggle. Clicking a name opens the <a href="#/animation-editor">Text Animation Editor</a>.</p>
+  
   <h2>UI Settings tab</h2>
+
+  <img
+    class="doc-screenshot"
+    src="assets/etp/etp-ui-settings.png"
+    alt="Easy Text Popup UI Settings tab"
+    loading="lazy"
+  >
+
   <p>Settings of the canvas used by UI styles that enable <em>Scale With Screen Size</em> (a <em>Scale With Screen Size</em> canvas).</p>
+
+
   <div class="tblwrap"><table>
   <tr><th>Setting</th><th>Default</th><th>Description</th></tr>
   <tr><td>Reference Resolution</td><td>1920 × 1080</td><td>The resolution the UI is designed for.</td></tr>
@@ -525,8 +699,17 @@ After importing the Samples through the Unity Package Manager, you need to confi
   </table></div>
 
   <h2>Opening editors from the Inspector</h2>
-  <p>Selecting a style or animation asset in the Project window shows an <strong>Open Editor</strong> button in the Inspector that opens the same editor window.</p>
+  <div class="doc-image-row">
+    <p>Selecting a style or animation asset in the Project window shows an <strong>Open Editor</strong> button in the Inspector that opens the <strong>text style</strong> or <strong>text animation</strong> editor window.</p>
 
+    <img
+      class="doc-screenshot"
+      src="assets/etp/etp-style-selected.png"
+      alt="Text Style asset selected in the Project window"
+      loading="lazy"
+    >
+  </div>
+  
   <div class="adm danger"><div class="at">Do not delete or move the package's data</div><div class="ab">
   <p>The package depends on its <em>TextStyleLibrary</em>, <em>TextAnimationLibrary</em>, <em>UISettings</em> and editor settings assets, which live in a <code>Resources</code> folder so they can be loaded at runtime. If a required file or folder is missing, the window recreates it and logs an error. Style and animation assets that were removed from a library by hand are added back automatically.</p></div></div>
   </template>
@@ -534,8 +717,26 @@ After importing the Samples through the Unity Package Manager, you need to confi
   <!-- ============================ STYLE EDITOR ============================ -->
   <template data-id="style-editor" data-title="Style Editor">
   <h1>Text Style Editor</h1>
-  <p class="lead">Edit a style's settings while watching a live popup preview.</p>
-  <p>Open it by clicking a style's name in the <a href="#/window">Easy Text Popup Window</a>. The style's name is shown read-only at the top (rename it in the main window). The editor is divided into <em>Transform Settings</em>, <em>Text Mesh Pro</em> and <em>Number Format Settings</em>, with a preview at the bottom.</p>
+
+  <div class="doc-image-row">
+    <div>
+      <p class="lead">Edit a style's settings while watching a live popup preview.</p>
+
+      <p>Open it by clicking a style's name in the <a href="#/window">Easy Text Popup Window</a>. When opened, the style's name is shown read-only at the top (rename it in the main window). The editor is divided into <em>Transform Settings</em>, <em>Text Mesh Pro</em> and <em>Number Format Settings</em>, with a preview at the bottom.</p>
+    </div>
+
+    <video
+      class="doc-screenshot"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="metadata"
+      aria-label="Opening the Text Style Editor"
+    >
+      <source src="assets/text-style-editor/open-style-editor.mp4" type="video/mp4">
+    </video>
+  </div>
 
   <h2>Transform Settings</h2>
   <div class="tblwrap"><table>
@@ -598,12 +799,25 @@ After importing the Samples through the Unity Package Manager, you need to confi
   </table></div>
 
   <h2>Preview</h2>
+
+  <video
+    class="doc-screenshot"
+    autoplay
+    loop
+    muted
+    playsinline
+    preload="metadata"
+  >
+    <source src="assets/text-style-editor/preview.mp4" type="video/mp4">
+  </video>
+
   <p>The bottom of the window renders a live popup with its rect, anchors and (for Physics2D) the push radius. Controls under the preview let you test the style:</p>
   <ul>
     <li><strong>Shape</strong> (None / Sphere / Cube) and <strong>Follow</strong> (None / Horiz / Polar) — choose the test target and how it moves to see how the follow mode and speed behave.</li>
     <li><strong>Preview text</strong> — the text shown in the preview.</li>
     <li><strong>Preview position</strong> — where the preview popup is placed (a <code>Vector3</code> in Transform mode, a <code>Vector2</code> otherwise).</li>
   </ul>
+
   <p>Preview settings are saved in the package's editor settings, not in the style.</p>
   </template>
 

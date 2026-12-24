@@ -402,7 +402,7 @@ After importing the Samples through the Unity Package Manager, you need to confi
 </template>
 
   <!-- ============================ QUICK START ============================ -->
-  <template data-id="quickstart" data-title="Quick Start">
+  <template data-id="quickstart" data-title="Getting Started">
   <h1>Quick Start</h1>
   <p class="lead">Create a style, create an animation, and spawn your first popup.</p>
 
@@ -825,7 +825,26 @@ After importing the Samples through the Unity Package Manager, you need to confi
   <template data-id="animation-editor" data-title="Animation Editor">
   <h1>Text Animation Editor</h1>
   <p class="lead">Shape an animation and watch it play on a real popup.</p>
-  <p>Open it by clicking an animation's name in the <a href="#/window">Easy Text Popup Window</a>. The animation's name and type are displayed read-only at the top. Which fields appear depends on the animation type.</p>
+
+  <div class="doc-image-row">
+    <div>
+      <p class="lead">Shape an animation and watch it play on a real popup.</p>
+
+      <p>Open it by clicking an animation's name in the <a href="#/window">Easy Text Popup Window</a>. The animation's name and type are displayed read-only at the top. Which fields appear depends on the animation type.</p>
+    </div>
+
+    <video
+      class="doc-screenshot"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="metadata"
+      aria-label="Opening the Text Animation Editor"
+    >
+      <source src="assets/text-animation-editor/open-animation-editor.mp4" type="video/mp4">
+    </video>
+  </div>
 
   <div class="adm note">
     <div class="at">Feature Availability</div>
@@ -897,7 +916,21 @@ After importing the Samples through the Unity Package Manager, you need to confi
   <p>If a random curve does not use the <em>Clamp Forever</em> wrap mode, or a random color does not use the <em>Blend</em> gradient mode, a warning appears under the field. Press <strong>Fix</strong> to correct it.</p></div></div>
 
   <h2>Preview</h2>
+
+  <video
+    class="doc-screenshot"
+    autoplay
+    loop
+    muted
+    playsinline
+    preload="metadata"
+    aria-label="Live Preview in the Text Animation Editor"
+  >
+    <source src="assets/text-animation-editor/live-preview.mp4" type="video/mp4">
+  </video>
+
   <p>Below the settings you can choose what the preview plays on:</p>
+  
   <ul>
     <li><strong>Preview text</strong> — the text of the preview popups.</li>
     <li><strong>Style dropdown</strong> — the style used for the preview. Only styles whose mode matches the animation type can be selected.</li>
@@ -1465,8 +1498,8 @@ After importing the Samples through the Unity Package Manager, you need to confi
     sidebar.innerHTML='';
     var chev='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6z"/></svg>';
     NAV.forEach(function(n){
-      if(n.tab==='Home' || n.tab==='Release Notes' || n.tab==='Samples'){
-        var a=document.createElement('a');
+if(n.tab==='Home' || n.tab==='Release Notes' || n.tab==='Samples' || n.tab==='Getting Started'){
+      var a=document.createElement('a');
         a.className='home-link';
         a.href='#/'+n.pages[0];
         a.textContent=n.tab;
@@ -1642,7 +1675,7 @@ After importing the Samples through the Unity Package Manager, you need to confi
     if(id==='release-notes')loadReleaseNotes(false);
   }
   function route(){
-    var parts=(location.hash||'#/home').replace(/^#\/?/,'').split('/');
+    var parts=(location.hash||'#/quickstart').replace(/^#\/?/,'').split('/');
     var id=parts[0]||'home',heading=parts[1];
     if(!tpl[id]){id='home';heading=null;}
     var changed=id!==current;
